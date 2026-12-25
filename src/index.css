@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Alexandria", system-ui, -apple-system, sans-serif;
+  --font-body: "Tajawal", system-ui, -apple-system, sans-serif;
+  --font-mono-num: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Semantic Multi-Theme Variables (default: sleek obsidian studio arcade) */
+:root,
+[data-theme="obsidian"] {
+  --bg-canvas: #0d1017;
+  --bg-dot: #1e2536;
+  --bg-surface: #161b26;
+  --bg-surface-soft: #1f2636;
+  --bg-surface-muted: #111520;
+  --border-ink: #2c3549;
+  --border-strong: #facc15;
+  --shadow-color: #05070b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-subtle: #cbd5e1;
+  --accent-primary: #fb2c5a;
+  --accent-primary-hover: #e11d48;
+  --accent-secondary: #facc15;
+  --accent-secondary-text: #0d1017;
+  --text-gold: #facc15;
+  --stage-border: #0b0e14;
+  --pill-track: #0b0e14;
+}
+
+[data-theme="midnight"] {
+  --bg-canvas: #081226;
+  --bg-dot: #14284f;
+  --bg-surface: #0f1f3d;
+  --bg-surface-soft: #172d54;
+  --bg-surface-muted: #0b1830;
+  --border-ink: #25447a;
+  --border-strong: #38bdf8;
+  --shadow-color: #030914;
+  --text-main: #f0f9ff;
+  --text-muted: #93c5fd;
+  --text-subtle: #dbeafe;
+  --accent-primary: #0ea5e9;
+  --accent-primary-hover: #0284c7;
+  --accent-secondary: #fbbf24;
+  --accent-secondary-text: #081226;
+  --text-gold: #fbbf24;
+  --stage-border: #071122;
+  --pill-track: #071122;
+}
+
+[data-theme="paper"] {
+  --bg-canvas: #f4f3ee;
+  --bg-dot: #d5d3ca;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #f0eee7;
+  --bg-surface-muted: #e8e6df;
+  --border-ink: #111318;
+  --border-strong: #111318;
+  --shadow-color: #111318;
+  --text-main: #111318;
+  --text-muted: #525866;
+  --text-subtle: #2b303a;
+  --accent-primary: #e11d48;
+  --accent-primary-hover: #be123c;
+  --accent-secondary: #facc15;
+  --accent-secondary-text: #111318;
+  --text-gold: #b45309;
+  --stage-border: #111318;
+  --pill-track: #e8e6df;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
+    background-size: 24px 24px;
+    color: var(--text-main);
+    overflow-x: hidden;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--accent-secondary);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Theme-Aware Tactile Surface */
+.arcade-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-ink);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.45), 4px 4px 0 var(--shadow-color);
+  color: var(--text-main);
+}
+
+[data-theme="paper"] .arcade-card {
+  border-width: 2.5px;
+  box-shadow: 6px 6px 0 #111318;
+}
+
+/* Pure high-contrast white stage specifically for true Stroop color accuracy */
+.stroop-stage {
+  background-color: #ffffff;
+  border: 3px solid var(--stage-border);
+  box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.55), 5px 5px 0 var(--shadow-color);
+  color: #111318;
+}
+
+[data-theme="paper"] .stroop-stage {
+  border: 2.5px solid #111318;
+  box-shadow: 6px 6px 0 #111318;
+}
+
+.arcade-btn {
+  border: 2px solid #0b0e14;
+  box-shadow: 0 4px 0 #05070b;
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 100ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.arcade-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #05070b;
+}
+
+.arcade-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #05070b;
+}
+
+.arcade-btn-lg {
+  border: 2px solid #0b0e14;
+  box-shadow: 0 6px 0 #05070b;
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 100ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease;
+}
+
+.arcade-btn-lg:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 0 #05070b;
+}
+
+.arcade-btn-lg:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #05070b;
+}
+
+[data-theme="paper"] .arcade-btn,
+[data-theme="paper"] .arcade-btn-lg {
+  border-color: #111318;
+  box-shadow: 4px 4px 0 #111318;
+}
+
+[data-theme="paper"] .arcade-btn:active:not(:disabled),
+[data-theme="paper"] .arcade-btn-lg:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #111318;
+}
+
+/* Micro Animations (compositor-only) */
+@keyframes word-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes stage-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-10px) rotate(-0.8deg);
+  }
+  36% {
+    transform: translateX(9px) rotate(0.8deg);
+  }
+  54% {
+    transform: translateX(-7px) rotate(-0.4deg);
+  }
+  72% {
+    transform: translateX(5px) rotate(0.4deg);
+  }
+  88% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes stage-pulse-good {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.022);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes score-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(0.95);
+  }
+}
+
+@keyframes ribbon-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes result-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes countdown-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes fever-border {
+  0%, 100% {
+    box-shadow: 0 12px 32px -10px rgba(234, 88, 12, 0.55), 0 0 0 0 rgba(250, 204, 21, 0.4);
+  }
+  50% {
+    box-shadow: 0 12px 36px -8px rgba(250, 204, 21, 0.65), 0 0 0 5px rgba(234, 88, 12, 0.55);
+  }
+}
+
+.animate-word-pop {
+  animation: word-pop 140ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-stage-shake {
+  animation: stage-shake 280ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-stage-good {
+  animation: stage-pulse-good 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-score-float {
+  animation: score-float 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ribbon-drop {
+  animation: ribbon-drop 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-result-enter {
+  animation: result-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-countdown-pop {
+  animation: countdown-pop 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fever-card {
+  border-color: #f97316 !important;
+  animation: fever-border 1.05s ease-in-out infinite;
+}
+
+/* 3D Card Flip for Memory Game */
+.flip-scene {
+  perspective: 900px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-front {
+  transform: rotateY(180deg);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono-num);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-word-pop,
+  .animate-stage-shake,
+  .animate-stage-good,
+  .animate-score-float,
+  .animate-ribbon-drop,
+  .animate-result-enter,
+  .animate-countdown-pop,
+  .animate-fever-card {
+    animation: none !important;
+  }
+  .flip-inner {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "مخك بيضحك عليك",
+  "description": "لعبة سريعة وتفاعلية لاختبار سرعة البديهة والتركيز في 30 ثانية — اختار لون الكتابة مش معنى الكلمة، العب التحدي اليومي وتحدى صحابك.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
